@@ -55,7 +55,8 @@ public sealed class Plugin : IDalamudPlugin
         penumbra = new PenumbraIpc(PluginInterface);
         glamourer = new GlamourerIpc(PluginInterface);
         customizePlus = new CustomizePlusIpc(PluginInterface);
-        config = PluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
+        config = PluginInterface.GetPluginConfig() as Configuration
+            ?? new Configuration { ThemeName = SharedTheme.Find(PluginInterface.ConfigFile.DirectoryName) };
         dresser = new Dresser(glamourer, penumbra, customizePlus) { BringBackModsOnRevert = () => config.BringBackModsOnRevert };
         // La carpeta de los archivos de mods la elige el jugador: aquí solo se abre si ya la eligió.
         cache = new CacheSettings(config, () => PluginInterface.SavePluginConfig(config), penumbra, Log,
